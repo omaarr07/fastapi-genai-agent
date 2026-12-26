@@ -36,3 +36,7 @@ def createProduct(product:CreateProduct):
     products.append(product)
     create_product(products)
     return {"message":"New Product Created Successfully"}
+
+@productRoutes.put("/update")
+def updateProduct():
+    return {"message ": " Product is Updated Successfully"}
