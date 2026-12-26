@@ -6,3 +6,10 @@ class CreateProduct(BaseModel):
     category:str
     stock:int
 
+class UpdateProduct(BaseModel):
+        name:str=None
+        price:int=None
+        category:str=None
+        stock:int=None
+        
+

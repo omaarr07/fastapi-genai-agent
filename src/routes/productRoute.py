@@ -1,6 +1,6 @@
 from fastapi import APIRouter,HTTPException
 from src.utils.utils import get_all_products,create_product
-from src.dtos.productSchema import CreateProduct
+from src.dtos.productSchema import UpdateProduct,CreateProduct
 
 productRoutes=APIRouter()
 
@@ -37,6 +37,20 @@ def createProduct(product:CreateProduct):
     create_product(products)
     return {"message":"New Product Created Successfully"}
 
-@productRoutes.put("/update")
-def updateProduct():
-    return {"message ": " Product is Updated Successfully"}
+@productRoutes.put("/update/{id}")
+def updateProduct(product:UpdateProduct,id:int=None):
+    if not id:
+        raise HTTPException(staus_code=400,detail={"error":"product ID required"})
+
+  
+    allProducts=get_all_products()
+    for index, p in enumerate(allProducts):
+        if p["id"]== id:
+            changes={}
+            for k,v in product.model_dump().items():
+                if v is not None:
+                    changes[k]=v
+            allProducts[index]={"id":id, **p,**changes}
+            create_product(allProducts)
+            return {"message ": " Product is Updated Successfully"}
+    raise HTTPException(status_code=400,detail={"error":"product id not found"})
