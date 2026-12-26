@@ -1,5 +1,6 @@
 from fastapi import FastAPI
-from src.routes.productRoute import productroute
+from src.routes.productRoute import productRoutes
+
 
 app=FastAPI(
 
@@ -13,4 +14,4 @@ def home():
     }
 
 
-app.include_router(productroute,prefix="/product")
+app.include_router(productRoutes,prefix="/product")#

@@ -1,23 +1,29 @@
 from fastapi import APIRouter,HTTPException
 from src.utils.utils import get_all_products
+from src.dtos.productSchema import CreateProduct
 
-productroute=APIRouter()
+productRoutes=APIRouter()
 
-@productroute.get("/")
-def getproduct():
-    return get_all_products()
+@productRoutes.get("/")
+def getAllProducts(product_id: int | None = None):
+    allProducts = get_all_products()
+    if not product_id:
+        return allProducts
 
-@productroute.get("/{id}")
-def getOneProduct(id:int):
-      
-      allproducts=get_all_products()
-      for product in allproducts:
-            if product["id"]==id:
-                  return product    
-            return HTTPException(status_code=400,detail={"error":"product not found"})
-                  
-      
+    for product in allProducts:
+        if product["id"] == product_id:
+            return product
 
-@productroute.post("/create")
-def createproduct():
-       return []
+    raise HTTPException(
+        status_code=400, detail={"error": "Product not found for this ID."}
+    )
+
+
+@productRoutes.get("/{id}")
+def getOneProduct(id: int):
+    pass
+
+
+@productRoutes.post("/create")
+def createProduct(product:CreateProduct):
+    return product
