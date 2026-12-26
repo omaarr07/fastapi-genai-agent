@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter,HTTPException
 from src.utils.utils import get_all_products
 
 productroute=APIRouter()
@@ -14,7 +14,7 @@ def getOneProduct(id:int):
       for product in allproducts:
             if product["id"]==id:
                   return product    
-            return {"product":"Product Not Found"}
+            return HTTPException(status_code=400,detail={"error":"product not found"})
                   
       
 
