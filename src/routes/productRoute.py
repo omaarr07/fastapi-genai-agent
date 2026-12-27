@@ -54,3 +54,18 @@ def updateProduct(product:UpdateProduct,id:int=None):
             create_product(allProducts)
             return {"message ": " Product is Updated Successfully"}
     raise HTTPException(status_code=400,detail={"error":"product id not found"})
+
+
+@productRoutes.delete("/delete/{id}")
+def deleteProduct(id:int=None):
+    if not id:
+            raise HTTPException(staus_code=400,detail={"error":"product ID required"})
+    
+      
+    allProducts =get_all_products()
+    for index, p in enumerate(allProducts):
+            if p["id"]== id:
+                allProducts.pop(index)
+                create_product(allProducts)
+                return {"message ": " Product is Deleted Successfully"}
+    raise HTTPException(status_code=400,detail={"error":"product id not found"})
