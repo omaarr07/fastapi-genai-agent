@@ -1,6 +1,6 @@
-from fastapi import APIRouter,HTTPException
-from src.utils.utils import get_all_products,create_product
-from src.dtos.productSchema import UpdateProduct,CreateProduct
+from fastapi import APIRouter,HTTPException,BackgroundTasks
+from src.utils.utils import get_all_products,create_product,simple_send
+from src.dtos.productSchema import UpdateProduct,CreateProduct,OrderSchema
 
 productRoutes=APIRouter()
 
@@ -69,3 +69,35 @@ def deleteProduct(id:int=None):
                 create_product(allProducts)
                 return {"message ": " Product is Deleted Successfully"}
     raise HTTPException(status_code=400,detail={"error":"product id not found"})
+
+@productRoutes.post("/order")
+async def getOrder(orderDetails:OrderSchema,bgTask:BackgroundTasks):
+
+     count=orderDetails.count
+     product_id=orderDetails.product_id
+     email=orderDetails.email
+
+
+     oneProduct=None
+     allProducts=get_all_products()
+     for index ,p in enumerate(allProducts):
+          if p["id"]==product_id:
+            oneProduct=p
+            break
+
+     if not oneProduct:
+          raise HTTPException(status_code=400,detail={"error":"Product ID not found"})
+
+     if oneProduct["stock"]<count:
+          raise HTTPException(status_code=400,detail={"error":"Product Is Out Of Stock"})
+
+
+     
+     
+     bgTask.add_task(simple_send,email)
+          
+
+
+
+
+     return{"message":"Order Placed Successfully"}

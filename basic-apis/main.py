@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from src.routes.productRoute import productRoutes
-
+from src.routes.userRoute import userRoute
 
 app=FastAPI(
 
@@ -15,3 +15,4 @@ def home():
 
 
 app.include_router(productRoutes,prefix="/product")#
+app.include_router(userRoute,prefix="/users")
